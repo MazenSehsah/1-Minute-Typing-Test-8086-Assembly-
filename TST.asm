@@ -11,7 +11,6 @@ MSGT  DB 'Time left: $'
 MSGS  DB ' s  $'
 MSG2  DB 'Time is up!', 0DH, 0AH, 0AH, 'Speed (WPM)   : $'
 MSG3  DB 0DH, 0AH, 'Accuracy (%)  : $'
-MSG4  DB 0DH, 0AH, 0AH, 'Press any key to exit...$'
 
 S0    DB 'The quick brown fox jumps over the lazy dog.$'
 S1    DB 'Practice every day and your fingers will learn the keyboard.$'
@@ -94,10 +93,6 @@ TIMEUP:
         MUL BX
         DIV KEYS
         CALL PRINTNUM
-        LEA DX, MSG4
-        CALL PRINTSTR
-        MOV AX, 0C07H           ; clear the buffer, wait for a key
-        INT 21H
 EXIT:
         .EXIT
 MAIN ENDP
@@ -123,7 +118,7 @@ TICK PROC NEAR
         CALL NOW
         SUB AX, T0
         JNB T1
-        ADD AX, 3600            ; the hour changed
+        ADD AX, 3600            
 T1:
         CMP AX, 60
         JAE T8
@@ -152,7 +147,7 @@ TYPECHAR PROC NEAR
         POP AX
 T2:
         INC KEYS
-        MOV SI, SENTP           ; SI -> expected character
+        MOV SI, SENTP           
         ADD SI, POS
         MOV DI, POS
         MOV BL, 0CH             ; wrong = red
@@ -176,7 +171,7 @@ T3:
         CALL SETCUR
         CMP BYTE PTR [SI], '$'
         JNE T4
-        INC SENTNO              ; sentence finished, show the next one
+        INC SENTNO              
         CMP SENTNO, NUMS
         JB T5
         MOV SENTNO, 0
@@ -194,7 +189,7 @@ BACKSPACE PROC NEAR
         MOV DI, POS
         MOV AL, OKS[DI]
         MOV AH, 0
-        SUB HITS, AX            ; remove it from the score if it was right
+        SUB HITS, AX            
         MOV DH, TROW
         MOV DL, BYTE PTR POS
         CALL SETCUR
