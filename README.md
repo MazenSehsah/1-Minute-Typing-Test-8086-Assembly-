@@ -47,7 +47,7 @@ The program initializes the display in text mode, displays the title, and select
 
 **Initial Program Screen:**
 
-`<img src="Images/start-screen.png" alt="Initial typing test screen">`{=html}
+**<img src = "Images/Start Screen.png">**
 
 ### 2. Keyboard Input & Character Validation
 
@@ -61,7 +61,7 @@ Each printable character is compared with the corresponding character in the dis
 
 **Correct and Incorrect Character Feedback:**
 
-`<img src="Images/typing-feedback.png" alt="Green and red character feedback">`{=html}
+**<img src = "Images/Typing Feedback.png">**
 
 ### 3. Timer Management
 
@@ -149,7 +149,7 @@ Deleted printable attempts remain included in `KEYS`. Both calculations use inte
 
 **Final Results Screen:**
 
-`<img src="Images/results.png" alt="Final WPM and accuracy results">`{=html}
+**<img src = "Images/Results.png">**
 
 ------------------------------------------------------------------------
 
